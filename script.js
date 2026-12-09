@@ -1,0 +1,2 @@
+const b=document.querySelector('[data-lang]');b&&b.addEventListener('click',()=>{const nl=document.body.classList.toggle('nl');document.documentElement.lang=nl?'nl':'en';b.textContent=nl?'EN':'NL';});
+document.querySelectorAll('[data-land]').forEach(x=>x.addEventListener('click',()=>{document.querySelectorAll('[data-land]').forEach(y=>y.setAttribute('aria-current','false'));x.setAttribute('aria-current','true');}));
