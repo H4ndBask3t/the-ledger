@@ -35,7 +35,9 @@ footer{font-family:'Courier New',monospace;font-size:.78rem;color:#6b5636;max-wi
 .refline{opacity:.9;filter:sepia(.14)}
 .refline h2{font-size:1.35rem}
 /* --- hand-drawn tree (Entry 009) --- */
-.tree-scroll{overflow-x:auto;padding:.4rem .2rem 1.2rem}
+/* 2026-12-09: the tree's inner horizontal-scroll wrapper was removed (owner directive) —
+   the tree renders at natural width in normal page flow; when wider than the viewport
+   the PAGE itself scrolls horizontally. No inner scroll container, no auto-center script. */
 .htree,.htree ul{list-style:none;margin:0;padding:0;position:relative}
 .htree{width:max-content;min-width:100%;margin:0 auto}
 .htree ul{display:flex;justify-content:center;padding-top:34px}
