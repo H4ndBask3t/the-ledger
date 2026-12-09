@@ -7,6 +7,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;box
 a{color:#6a3418}.mono{font-family:'Courier New',monospace}
 .top{position:sticky;top:0;z-index:20;background:var(--paper2);border-bottom:3px double var(--ink);padding:.55rem 5vw;display:flex;gap:1.1rem;flex-wrap:wrap;align-items:baseline;box-shadow:0 2px 6px rgba(101,67,33,.25)}
 .top b{font-family:'Courier New',monospace;letter-spacing:.14em;font-size:.78rem}.top a{font-size:.92rem;text-decoration:none}.top a:hover{text-decoration:underline}
+.top b{font-family:'Courier New',monospace;letter-spacing:.14em;font-size:.78rem}.top a{font-size:.92rem;text-decoration:none}.top a:hover{text-decoration:underline}
 .top button{font-family:'Courier New',monospace;font-size:.75rem;background:none;border:1px solid #8a744a;cursor:pointer;padding:.15rem .5rem}
 .wrap{max-width:980px;margin:auto;padding:0 5vw 3rem;position:relative;z-index:1}.redline{position:absolute;left:calc(5vw - 14px);top:0;bottom:0;width:3px;background:var(--red);opacity:.6}
 .stain{position:absolute;border:3px solid rgba(120,80,30,.10);border-radius:50%;pointer-events:none}
@@ -22,7 +23,6 @@ h2{font-size:1.55rem;margin:1.6rem 0 .8rem;font-family:'Pinyon Script',cursive;t
 table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{border-bottom:1px solid rgba(90,70,30,.35);padding:.5rem;text-align:left;vertical-align:top}th{font-family:'Courier New',monospace;font-size:.72rem;letter-spacing:.08em}
 .spouse{font-style:italic;color:#54432c}.grid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 2rem}.grid a{text-decoration:none;border-bottom:1px dotted #8a744a;padding:.4rem 0;display:flex;justify-content:space-between;color:var(--ink)}
 footer{font-family:'Courier New',monospace;font-size:.78rem;color:#6b5636;max-width:980px;margin:auto;padding:1.4rem 5vw;position:relative;z-index:1}
-.lang-nl{display:none}body.nl .lang-nl{display:inline}body.nl .lang-en{display:none}
 /* --- line cards (Entry 010 framing) --- */
 .lines{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem;margin:1rem 0}
 .line-card{border:1.6px solid rgba(90,70,30,.6);background:rgba(255,250,235,.45);padding:1rem 1.1rem;box-shadow:2px 3px 0 rgba(90,70,30,.14)}
