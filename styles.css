@@ -92,3 +92,42 @@ figure.sketch figcaption{font-size:.95rem;margin-top:.6rem}
 .flagwrap{display:flex;gap:1.1rem;flex-wrap:wrap;align-items:flex-start}
 .flagwrap svg{width:300px;max-width:100%;height:auto;flex:none}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.lines{grid-template-columns:1fr}.plates{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* --- MOBILE (max-width 760px): phones only. Desktop rules above are untouched; everything here
+   lives inside the media query. 2026-12-09 owner direction: the tree flows VERTICALLY on phones
+   (file-tree style: vertical spine on the left, short ticks to each child, progressive indent);
+   couples stack; tables scroll inside their own box instead of stretching the page. --- */
+@media(max-width:760px){
+/* tree: vertical flow, no page-level horizontal scroll */
+.htree{width:auto;min-width:0}
+.htree,.htree ul{display:block}
+.htree li{display:block;padding:0 0 0 22px}
+/* file-tree connectors: ::before = vertical spine, ::after = horizontal tick to the card.
+   A parent's spine runs down its whole subtree (height:auto, bottom:-34px) so the next
+   sibling's tick meets it; a leaf's spine stops at its tick (height:34px). */
+.htree li::before,.htree li::after{content:"";position:absolute;top:0;left:0;right:auto;width:0;border:0 none;border-radius:0;box-shadow:none}
+.htree li::before{height:auto;bottom:-34px;border-left:3px solid rgba(51,41,29,.55)}
+.htree li:last-child::before{height:34px;bottom:auto}
+.htree li::after{top:34px;height:0;width:14px;border-top:3px solid rgba(51,41,29,.55)}
+/* leaf cards without children: align with the tick, no dead spine below */
+.htree li:not(:has(ul)){padding-bottom:10px}
+/* root nodes of each tree block: no tick above the top card */
+.htree>li{padding-top:0}
+.htree>li::before,.htree>li::after{display:none}
+.htree li:only-child:not(:has(ul))::before,.htree li:only-child:not(:has(ul))::after{display:block}
+.htree li:only-child{padding-top:0}
+/* candidate branches stay dashed on mobile too */
+.htree li.candlink::before{border-left-color:rgba(156,43,31,.75);border-left-style:dashed}
+.htree li.candlink::after{border-top-color:rgba(156,43,31,.75);border-top-style:dashed}
+/* cards full available width; spouses stay visually secondary (dotted border, dimmer) */
+.couple{flex-direction:column;align-items:stretch}
+.tie{width:6px;height:22px;align-self:center;margin:.3rem 0;border-top:0 none;border-bottom:0 none;border-left:2.6px solid rgba(51,41,29,.55);transform:none}
+.htree.candidate .tie{border-color:rgba(156,43,31,.5)}
+.pnode{width:100%}
+.pnode.spouse-node{max-width:none}
+/* tables scroll in their own box so long cells never widen the page */
+.wrap table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* homepage: frontispiece already scales to full width (.frontispiece img{width:100%});
+   keep title/tagline readable at small sizes */
+h1{font-size:clamp(1.8rem,8vw,2.6rem)}
+.tagline{font-size:1.5rem}
+}
