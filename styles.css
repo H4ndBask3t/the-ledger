@@ -53,10 +53,13 @@ footer{font-family:'Courier New',monospace;font-size:.78rem;color:#6b5636;max-wi
 .htree ul ul::before{content:"";position:absolute;top:0;left:50%;width:0;height:34px;border-left:3px solid rgba(51,41,29,.55);border-radius:2px;box-shadow:-1px 0 0 rgba(51,41,29,.14)}
 .htree li:nth-child(odd)>.couple{transform:rotate(-.35deg)}
 .htree li:nth-child(even)>.couple{transform:rotate(.3deg)}
-.htree.candidate li::before,.htree.candidate li::after{border-color:rgba(156,43,31,.5);border-style:dashed}
-.htree.candidate li:last-child::before{border-right:3px dashed rgba(156,43,31,.5)}
-.htree.candidate ul ul::before{border-left:3px dashed rgba(156,43,31,.5)}
-.htree li.candlink::before,.htree li.candlink::after{border-color:rgba(156,43,31,.75);border-style:dashed}
+/* 2026-12-10: Part II (Khoen-Khoen) connector overlap fix — scope dashed styling to .candlink only,
+   not to all li in .htree.candidate. The .candidate class on the wrapper now only sets a subtle marker;
+   actual candidate branches use .candlink on the li. This prevents dashed lines from being drawn on
+   every connector and overlapping in Part II's multi-child subtrees. */
+.htree.candidate{border-left:3px dashed rgba(156,43,31,.15);padding-left:6px}
+.htree li.candlink::before{border-top-color:rgba(156,43,31,.75);border-top-style:dashed}
+.htree li.candlink::after{border-left-color:rgba(156,43,31,.75);border-left-style:dashed;border-top-color:rgba(156,43,31,.75);border-top-style:dashed}
 .htree li.candlink:last-child::before{border-right:3px dashed rgba(156,43,31,.75)}
 .couple{display:flex;align-items:center;justify-content:center}
 .tie{width:26px;height:6px;flex:none;border-top:2.6px solid rgba(51,41,29,.55);border-bottom:2.6px solid rgba(51,41,29,.55);transform:rotate(-1.2deg);margin:0 1px}
