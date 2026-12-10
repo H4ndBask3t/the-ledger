@@ -45,7 +45,7 @@ footer{font-family:'Courier New',monospace;font-size:.78rem;color:#6b5636;max-wi
 .htree li::before,.htree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:34px;border-top:3px solid rgba(51,41,29,.55);border-radius:2px}
 .htree li::after{right:auto;left:50%;border-left:3px solid rgba(51,41,29,.55);border-radius:9px 0 0 0;box-shadow:-1px -1px 0 rgba(51,41,29,.14)}
 .htree li::before{box-shadow:1px -1px 0 rgba(51,41,29,.14)}
-.htree li:only-child::before,.htree li:only-child::after{display:none}
+.htree li:only-child:not(:has(ul))::before,.htree li:only-child:not(:has(ul))::after{display:none}
 .htree li:only-child{padding-top:0}
 .htree li:first-child::before,.htree li:last-child::after{border:0 none;box-shadow:none}
 .htree li:last-child::before{border-right:3px solid rgba(51,41,29,.55);border-radius:0 9px 0 0}
