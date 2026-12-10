@@ -91,7 +91,7 @@ figure.sketch figcaption{font-size:.95rem;margin-top:.6rem}
 .frontispiece figcaption{font-size:.95rem;margin-top:.6rem}
 .flagwrap{display:flex;gap:1.1rem;flex-wrap:wrap;align-items:flex-start}
 .flagwrap svg{width:300px;max-width:100%;height:auto;flex:none}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.lines{grid-template-columns:1fr}.plates{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.lines{grid-template-columns:1fr}.plates{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* --- MOBILE (max-width 760px): phones only. Desktop rules above are untouched; everything here
    lives inside the media query. 2026-12-09 owner direction: the tree flows VERTICALLY on phones
    (file-tree style: vertical spine on the left, short ticks to each child, progressive indent);
@@ -100,24 +100,7 @@ figure.sketch figcaption{font-size:.95rem;margin-top:.6rem}
 /* tree: vertical flow, no page-level horizontal scroll */
 .htree{width:auto;min-width:0}
 .htree,.htree ul{display:block}
-.htree li{display:block;padding:0 0 0 22px}
-/* file-tree connectors: ::before = vertical spine, ::after = horizontal tick to the card.
-   A parent's spine runs down its whole subtree (height:auto, bottom:-34px) so the next
-   sibling's tick meets it; a leaf's spine stops at its tick (height:34px). */
-.htree li::before,.htree li::after{content:"";position:absolute;top:0;left:0;right:auto;width:0;border:0 none;border-radius:0;box-shadow:none}
-.htree li::before{height:auto;bottom:-34px;border-left:3px solid rgba(51,41,29,.55)}
-.htree li:last-child::before{height:34px;bottom:auto}
-.htree li::after{top:34px;height:0;width:14px;border-top:3px solid rgba(51,41,29,.55)}
-/* leaf cards without children: align with the tick, no dead spine below */
-.htree li:not(:has(ul)){padding-bottom:10px}
-/* root nodes of each tree block: no tick above the top card */
-.htree>li{padding-top:0}
-.htree>li::before,.htree>li::after{display:none}
-.htree li:only-child:not(:has(ul))::before,.htree li:only-child:not(:has(ul))::after{display:block}
-.htree li:only-child{padding-top:0}
-/* candidate branches stay dashed on mobile too */
-.htree li.candlink::before{border-left-color:rgba(156,43,31,.75);border-left-style:dashed}
-.htree li.candlink::after{border-top-color:rgba(156,43,31,.75);border-top-style:dashed}
+.htree li{display:block;padding:34px 0 0}
 /* cards full available width; spouses stay visually secondary (dotted border, dimmer) */
 .couple{flex-direction:column;align-items:stretch}
 .tie{width:6px;height:22px;align-self:center;margin:.3rem 0;border-top:0 none;border-bottom:0 none;border-left:2.6px solid rgba(51,41,29,.55);transform:none}
@@ -130,4 +113,87 @@ figure.sketch figcaption{font-size:.95rem;margin-top:.6rem}
    keep title/tagline readable at small sizes */
 h1{font-size:clamp(1.8rem,8vw,2.6rem)}
 .tagline{font-size:1.5rem}
+
+/* === MOBILE OVERRIDES (inside 760px block, 2026-12-10 fix batch) === */
+/* (a) Connectors: one spine + one tick per non-root node. Spine ::before at left:2px,
+   tick ::after at left:2px, width:14px, top:34px. Desktop rules are outranked by
+   explicit mobile selectors (each ::before/::after rule resets ALL borders first,
+   then sets only the intended one). Nested .htree ul gets padding-left:0; padding-top:0.
+   Non-root li gets padding-left:16px. Root .htree>li keeps padding-left:0 and no connectors.
+   Only-child leaves get display:block and padding-top:34px so the tick meets the card.
+   Desktop .htree ul ul::before centre line is disabled. */
+/* Nested ul: reset padding */
+.htree ul{padding-left:0;padding-top:0}
+/* Non-root li: indent for the spine */
+.htree ul li{padding-left:16px}
+/* Root level: no padding, no connectors */
+.htree>li{padding-top:0;padding-left:0}
+.htree>li::before,.htree>li::after{display:none;content:none}
+/* Desktop centre line: disable completely */
+.htree ul ul::before{content:none;width:auto;height:auto;border:0 none;border-radius:0;box-shadow:none;display:none}
+/* Spine: vertical line from li top to next sibling (or to tick for last-child) */
+.htree ul li::before{content:"";position:absolute;top:0;left:2px;right:auto;width:0;height:auto;bottom:-34px;border:0 none;border-radius:0;box-shadow:none;border-left:3px solid rgba(51,41,29,.55)}
+/* Only-child: spine stops at tick */
+.htree ul li:only-child::before{border:0 none;border-radius:0;box-shadow:none;border-left:3px solid rgba(51,41,29,.55);left:2px;top:0;height:34px;bottom:auto;content:""}
+/* Only-child leaf without children: show spine and tick */
+.htree ul li:only-child:not(:has(ul))::before,.htree ul li:only-child:not(:has(ul))::after{display:block}
+/* Tick: horizontal line from spine (x=2px) to card (width 14px reaches 16px) */
+.htree ul li::after{content:"";position:absolute;top:34px;left:2px;right:auto;width:14px;height:0;border:0 none;border-radius:0;box-shadow:none;border-top:3px solid rgba(51,41,29,.55)}
+/* Last-child tick: desktop .htree li:last-child::after{border:0 none} outranks the base
+   mobile rule above; re-state the tick with ALL borders reset first. */
+.htree ul li:last-child::after{border:0 none;border-radius:0;box-shadow:none;border-top:3px solid rgba(51,41,29,.55);top:34px;left:2px;width:14px;height:0;content:""}
+/* Only-child tick: same re-statement for only-child nodes */
+.htree ul li:only-child::after{border:0 none;border-radius:0;box-shadow:none;border-top:3px solid rgba(51,41,29,.55);top:34px;left:2px;width:14px;height:0;content:""}
+/* Candidate branches: dashed red, 3px */
+.htree ul li.candlink::before{border-left:3px dashed rgba(156,43,31,.75)}
+.htree ul li.candlink::after{border-top:3px dashed rgba(156,43,31,.75)}
+.htree ul li.candlink:last-child::after{border:0 none;border-radius:0;box-shadow:none;border-top:3px dashed rgba(156,43,31,.75);top:34px;left:2px;width:14px;height:0;content:""}
+.htree ul li.candlink:only-child::after{border:0 none;border-radius:0;box-shadow:none;border-top:3px dashed rgba(156,43,31,.75);top:34px;left:2px;width:14px;height:0;content:""}
+.htree ul li.candlink:only-child::before{border:0 none;border-radius:0;box-shadow:none;border-left:3px dashed rgba(156,43,31,.75);left:2px;top:0;height:34px;bottom:auto;content:""}
+.htree ul li.candlink:last-child::before{border:0 none;border-radius:0;box-shadow:none;border-left:3px dashed rgba(156,43,31,.75);height:34px;bottom:auto}
+/* First-child candidate: override the later solid first-child rules (specificity 0,3,3 wins) */
+.htree ul li.candlink:first-child::before{border:0 none;border-radius:0;box-shadow:none;border-left:3px dashed rgba(156,43,31,.75)}
+.htree ul li.candlink:first-child::after{border:0 none;border-radius:0;box-shadow:none;border-top:3px dashed rgba(156,43,31,.75)}
+/* Last-child spine: stop at the tick (height:34px), reset ALL borders first so no
+   desktop border-right leaks through. */
+.htree ul li:last-child::before{border:0 none;border-radius:0;box-shadow:none;border-left:3px solid rgba(51,41,29,.55);height:34px;bottom:auto}
+/* First-child: reset any desktop border leaks */
+.htree ul li:first-child::before,.htree ul li:first-child::after{border:0 none;border-radius:0;box-shadow:none}
+.htree ul li:first-child::before{border-left:3px solid rgba(51,41,29,.55)}
+.htree ul li:first-child::after{border-top:3px solid rgba(51,41,29,.55)}
+/* Only-child padding: 34px so tick meets card top edge */
+.htree ul li:only-child{padding-top:34px}
+/* Leaf cards without children: align with the tick, no dead spine below */
+.htree ul li:not(:has(ul)){padding-bottom:10px}
+/* (b) Cards: full width, spouse variant, min-width safety */
+.pnode{max-width:none;width:100%}
+.pnode.spouse-node{max-width:none}
+.pinfo{min-width:0}
+.stamp{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+/* (c) Phone nav: static position, hide nav folio only (page-header folios stay),
+   scroll-margin, tap padding */
+.top{position:static}
+.top .folio{display:none}
+[id],h2,h3,.pnode{scroll-margin-top:16px}
+.top a{padding:10px 8px}
+/* (d) Homepage entries table (EN+NL, class hook .entries-table added in the generator):
+   stack rows on phones, stamp column visible. Other tables keep the contained
+   .wrap table{display:block;overflow-x:auto} rule above — no desktop styling exists
+   for .entries-table, the class is inert above 760px. */
+table.entries-table{display:block}
+table.entries-table thead{display:table-header-group}
+table.entries-table tbody{display:table-row-group}
+table.entries-table tr{display:block;margin-bottom:12px;border:1px solid rgba(51,41,29,.2);padding:8px}
+table.entries-table th{display:block}
+table.entries-table td{display:block;width:auto}
+/* (e) Botanical plates: pineapple/banana imgs carry an inline style="max-width:50%"
+   (kept for desktop), so the phone override needs !important to win. 66% sits inside
+   the 62–70% target. Attribute selector matches the real generated markup; no class
+   hook needed, desktop untouched. */
+img[src$="botanical-pineapple.svg"],img[src$="botanical-banana.svg"]{max-width:66%!important;width:auto}
+/* (f) Text safety: long mono IDs must wrap instead of widening the page. Selectors
+   match real generated HTML (source-card <small>, .src links, .mono spans). The dead
+   .drive-id/.rel-ids/[data-id] selectors were removed — 0 matches in generated site/.
+   Inside the media query only; desktop behaviour unchanged. */
+.src,.mono,code,a.src,small,.card p{overflow-wrap:anywhere}
 }
