@@ -21,7 +21,7 @@ h2{font-size:1.55rem;margin:1.6rem 0 .8rem;font-family:'Pinyon Script',cursive;t
 .st-doc{color:var(--green)}.st-strong{color:var(--gold)}.st-prob{color:var(--prob)}.st-oral{color:#584a78}.st-hyp{color:var(--red);border-style:dashed}.st-unk{color:var(--unk)}
 .qual{font-size:.88rem;font-style:italic;color:#54432c}.src{font-family:'Courier New',monospace;font-size:.8rem}
 table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{border-bottom:1px solid rgba(90,70,30,.35);padding:.5rem;text-align:left;vertical-align:top}th{font-family:'Courier New',monospace;font-size:.72rem;letter-spacing:.08em}
-.spouse{font-style:italic;color:#54432c}.grid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 2rem}.grid a{text-decoration:none;border-bottom:1px dotted #8a744a;padding:.4rem 0;display:flex;justify-content:space-between;color:var(--ink)}
+.spouse{font-style:italic;color:#54432c}.grid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 2rem}.grid a{text-decoration:none;border-bottom:1px dotted #8a744a;padding:.4rem 0;display:flex;justify-content:space-between;color:var(--ink)}.grid .chapoff{text-decoration:none;border-bottom:1px dotted #8a744a;padding:.4rem 0;display:flex;justify-content:space-between;color:var(--ink);cursor:default}
 footer{font-family:'Courier New',monospace;font-size:.78rem;color:#6b5636;max-width:980px;margin:auto;padding:1.4rem 5vw;position:relative;z-index:1}
 /* --- line cards (Entry 010 framing) --- */
 .lines{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem;margin:1rem 0}
