@@ -3,12 +3,10 @@
 body{margin:0;color:var(--ink);font-family:var(--font-body);background-color:var(--paper);
 background-image:repeating-linear-gradient(180deg,transparent 0 30px,rgba(90,70,30,.12) 30px 31px);line-height:1.6}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle 3px at 8% 22%,rgba(120,72,20,.22),transparent 62%),radial-gradient(circle 2px at 23% 67%,rgba(120,72,20,.18),transparent 62%),radial-gradient(circle 4px at 41% 12%,rgba(120,72,20,.15),transparent 62%),radial-gradient(circle 2px at 57% 83%,rgba(120,72,20,.20),transparent 62%),radial-gradient(circle 3px at 66% 34%,rgba(120,72,20,.16),transparent 62%),radial-gradient(circle 2px at 79% 71%,rgba(120,72,20,.22),transparent 62%),radial-gradient(circle 3px at 91% 15%,rgba(120,72,20,.17),transparent 62%),radial-gradient(circle 2px at 95% 88%,rgba(120,72,20,.19),transparent 62%),radial-gradient(circle 2px at 33% 45%,rgba(120,72,20,.14),transparent 62%),radial-gradient(circle 3px at 48% 58%,rgba(120,72,20,.13),transparent 62%),radial-gradient(circle 2px at 15% 92%,rgba(120,72,20,.16),transparent 62%),radial-gradient(circle 2px at 84% 44%,rgba(120,72,20,.15),transparent 62%),radial-gradient(ellipse 340px 210px at 12% 16%,rgba(146,104,44,.16),transparent 70%),radial-gradient(ellipse 280px 360px at 88% 58%,rgba(120,80,30,.13),transparent 70%),radial-gradient(ellipse 520px 300px at 55% 108%,rgba(101,67,33,.17),transparent 70%),radial-gradient(ellipse 190px 130px at 68% 6%,rgba(146,104,44,.11),transparent 70%),radial-gradient(ellipse 150px 240px at 4% 78%,rgba(120,80,30,.10),transparent 70%),radial-gradient(ellipse 125% 92% at 50% 38%,transparent 52%,rgba(101,67,33,.22) 100%)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;box-shadow:inset 0 0 110px rgba(101,67,33,.38),inset 0 0 20px rgba(101,67,33,.28)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;box-shadow:inset 0 0 110px rgba(101,67,33,.38),inset 0 0 20px rgba(101,67,33,.28)} /* B-D10: vignette below sticky nav (.top z-index:20), still above .wrap/footer (z-index:1) */
 a{color:#6a3418}.mono{font-family:'Courier New',monospace}
 .top{position:sticky;top:0;z-index:20;background:var(--paper2);border-bottom:3px double var(--ink);padding:.55rem 5vw;display:flex;gap:1.1rem;flex-wrap:wrap;align-items:baseline;box-shadow:0 2px 6px rgba(101,67,33,.25)}
 .top b{font-family:'Courier New',monospace;letter-spacing:.14em;font-size:.78rem}.top a{font-size:.92rem;text-decoration:none}.top a:hover{text-decoration:underline}
-.top b{font-family:'Courier New',monospace;letter-spacing:.14em;font-size:.78rem}.top a{font-size:.92rem;text-decoration:none}.top a:hover{text-decoration:underline}
-.top button{font-family:'Courier New',monospace;font-size:.75rem;background:none;border:1px solid #8a744a;cursor:pointer;padding:.15rem .5rem}
 .wrap{max-width:980px;margin:auto;padding:0 5vw 3rem;position:relative;z-index:1}.redline{position:absolute;left:calc(5vw - 14px);top:0;bottom:0;width:3px;background:var(--red);opacity:.6}
 .stain{position:absolute;border:3px solid rgba(120,80,30,.10);border-radius:50%;pointer-events:none}
 .stain.s1{width:132px;height:132px;right:4%;top:340px;box-shadow:inset 0 0 0 6px rgba(120,80,30,.05)}
@@ -176,7 +174,7 @@ h1{font-size:clamp(1.8rem,8vw,2.6rem)}
 .top .folio{display:none}
 [id],h2,h3,.pnode{scroll-margin-top:16px}
 .top a{padding:10px 8px}
-/* (d) Homepage entries table (EN+NL, class hook .entries-table added in the generator):
+/* (d) Homepage entries table (EN+NL, class hook .entries-table):
    stack rows on phones, stamp column visible. Other tables keep the contained
    .wrap table{display:block;overflow-x:auto} rule above — no desktop styling exists
    for .entries-table, the class is inert above 760px. */
@@ -196,4 +194,25 @@ img[src$="botanical-pineapple.svg"],img[src$="botanical-banana.svg"]{max-width:6
    .drive-id/.rel-ids/[data-id] selectors were removed — 0 matches in generated site/.
    Inside the media query only; desktop behaviour unchanged. */
 .src,.mono,code,a.src,small,.card p{overflow-wrap:anywhere}
+}
+/* --- Phase C step 2a: accessibility + design fixes --- */
+/* B-D02: visible focus ring for nav, tree, card, lang and plate links (all are <a>);
+   deep blue reads high-contrast on the paper palette. */
+a:focus-visible,button:focus-visible{outline:2px solid #0b3d91;outline-offset:2px}
+/* B-D03: skip link — off-screen until focused, first element in body. */
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--paper2);color:var(--ink);padding:.5rem 1rem;font-family:'Courier New',monospace;font-size:.85rem;z-index:100;text-decoration:none}
+.skip-link:focus{left:0}
+/* B-D01: horizontal scroll wrapper for the principal-entries tables (table semantics kept). */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* B-D08: brand link keeps the former .top b look. */
+.top a.brand{font-family:'Courier New',monospace;letter-spacing:.14em;font-size:.78rem;text-decoration:none}
+/* B-D12: long-text guards on stamps/qualifiers/folios/mono (mobile block above covers .src/.card p at <=760px). */
+.stamp,.qual,.folio,.mono{overflow-wrap:anywhere}
+/* B-D05: print — no nav/decor/overlays/skip link; plain paper; tree wraps (no fixed overflow); stamps dark. */
+@media print{
+.top,.linetabs,.skip-link,.redline,.stain{display:none}
+body::before,body::after{display:none}
+body{background:#fff}
+.htree,.htree ul{display:block;width:auto;min-width:0;overflow:visible}
+.stamp{color:#1a1a1a;opacity:1;mix-blend-mode:normal}
 }

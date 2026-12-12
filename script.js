@@ -1,2 +1,1 @@
-document.querySelectorAll('[data-land]').forEach(x=>x.addEventListener('click',()=>{document.querySelectorAll('[data-land]').forEach(y=>y.setAttribute('aria-current','false'));x.setAttribute('aria-current','true');}));
 document.querySelectorAll('.lang-link').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('ledger-lang',a.dataset.lang);}catch(e){}}));
