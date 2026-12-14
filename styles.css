@@ -205,7 +205,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #0b3d91;outline-offset:2p
 /* B-D01: horizontal scroll wrapper for the principal-entries tables (table semantics kept). */
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 /* B-D08: brand link keeps the former .top b look. */
-.top a.brand{font-family:'Courier New',monospace;letter-spacing:.14em;font-size:.78rem;text-decoration:none}
+.top a.brand{font-family:'Courier New',monospace;letter-spacing:.14em;font-size:.82rem;font-weight:700;color:var(--ink);text-decoration:none}
+/* 2026-12-14 owner: nav typewriter text was too light on the aged nav paper — brand to full ink bold, countries folio dark brown bold, nav only (page-header folios unchanged) */
+.top .folio{font-size:.78rem;font-weight:700;color:#3a2d1b}
 /* B-D12: long-text guards on stamps/qualifiers/folios/mono (mobile block above covers .src/.card p at <=760px). */
 .stamp,.qual,.folio,.mono{overflow-wrap:anywhere}
 /* B-D05: print — no nav/decor/overlays/skip link; plain paper; tree wraps (no fixed overflow); stamps dark. */
