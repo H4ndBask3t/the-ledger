@@ -208,6 +208,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #0b3d91;outline-offset:2p
 .top a.brand{font-family:'Courier New',monospace;letter-spacing:.14em;font-size:.82rem;font-weight:700;color:var(--ink);text-decoration:none}
 /* 2026-12-14 owner: nav typewriter text was too light on the aged nav paper — brand to full ink bold, countries folio dark brown bold, nav only (page-header folios unchanged) */
 .top .folio{font-size:.78rem;font-weight:700;color:#3a2d1b}
+/* 2026-12-14 owner: colourful flags next to EN/NL — vivid true colours, not aged; same height, thin outline so white stripes read on aged paper */
+.top .lang-link{display:inline-flex;align-items:center;gap:.32rem}
+.top .lang-flag{height:.8rem;width:auto;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(46,36,23,.45)}
 /* B-D12: long-text guards on stamps/qualifiers/folios/mono (mobile block above covers .src/.card p at <=760px). */
 .stamp,.qual,.folio,.mono{overflow-wrap:anywhere}
 /* B-D05: print — no nav/decor/overlays/skip link; plain paper; tree wraps (no fixed overflow); stamps dark. */
