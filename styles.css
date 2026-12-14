@@ -74,17 +74,17 @@ img.portrait{object-fit:contain}
 .bridgenote{font-size:.8rem;font-style:italic;color:#7a3b2e;max-width:230px;text-align:center;margin-top:.3rem}
 /* --- story plates: hand-drawn sketches --- */
 .plates{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
-.plate{display:block;text-decoration:none;color:var(--ink);border:1.6px solid rgba(90,70,30,.55);background:rgba(255,250,235,.42);padding:.7rem .8rem;box-shadow:2px 3px 0 rgba(90,70,30,.13)}
-.plate:hover{background:rgba(255,250,235,.6)}
+.plate{display:block;text-decoration:none;color:var(--ink);padding:0 0 .4rem;border-bottom:1px dotted rgba(90,70,30,.55)} /* 2026-12-14: transparent aged plates sit on page paper, no pale mat; dotted rule + READ line keep link affordance */
+.plate:hover{border-bottom-color:rgba(90,70,30,.9)}.plate:hover img{filter:brightness(1.04)}
 .plate svg,.plate img{width:100%;height:auto;display:block}
 .plate figcaption{font-size:.92rem;margin-top:.5rem}
 .plate .go{font-family:'Courier New',monospace;font-size:.75rem;letter-spacing:.06em}
-figure.sketch{margin:1rem 0;border:1.6px solid rgba(90,70,30,.55);background:rgba(255,250,235,.42);padding:.8rem;box-shadow:2px 3px 0 rgba(90,70,30,.13)}
+figure.sketch{margin:1rem 0;padding:0}
 figure.sketch svg,figure.sketch img{width:100%;height:auto;display:block}
 figure.sketch figcaption{font-size:.95rem;margin-top:.6rem}
 /* 2026-12-09 (Entry 021): .sk* sketch styles removed — they styled the inline hand-drawn SVG plates, now replaced by the assets-img/ artwork files */
 /* --- frontispiece plate (Entry 021): aged-paper framing for the homepage frontispiece --- */
-.frontispiece{margin:1.2rem 0 1.6rem;border:1.6px solid rgba(90,70,30,.55);background:rgba(255,250,235,.42);padding:.8rem;box-shadow:2px 3px 0 rgba(90,70,30,.13)}
+.frontispiece{margin:1.2rem 0 1.6rem;padding:0}
 .frontispiece img{width:100%;height:auto;display:block}
 .frontispiece figcaption{font-size:.95rem;margin-top:.6rem}
 .flagwrap{display:flex;gap:1.1rem;flex-wrap:wrap;align-items:flex-start}
