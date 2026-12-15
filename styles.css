@@ -62,6 +62,26 @@ footer{font-family:'Courier New',monospace;font-size:.78rem;color:#5a472a;max-wi
 .pnode.cand{border:2px dashed rgba(156,43,31,.65)}
 .pnode.spouse-node{background:rgba(222,200,158,.34);border-style:dotted;max-width:182px}
 .pnode .pinfo{line-height:1.35}
+/* 2026-12-15 ghost ancestors: Hunnur, Rupni and Gorib stand above the couple
+   they belong to, pale against the paper -- a washed-out card, a sepia dashed
+   border (never the candidate red), no shadow, a faded portrait -- while the
+   words themselves stay full-strength ink so they can be read. The root couple
+   becomes a grid whose columns are shared by ghost and descendant, so each
+   ghost is centred exactly over its own card whatever their widths, and the
+   TREE_JS alignment nudge carries ghosts and couple together. DOM order is
+   ghost, descendant, ghost, descendant, so print and screen readers keep the
+   same sense with no lines at all. */
+.couple.with-ghosts{display:grid;grid-template-columns:auto 28px auto;row-gap:46px;align-items:center;justify-items:center}
+.couple.with-ghosts .ghost-a{grid-row:1;grid-column:1;align-self:end}
+.couple.with-ghosts .ghost-b{grid-row:1;grid-column:3;align-self:end}
+.couple.with-ghosts .root-a{grid-row:2;grid-column:1}
+.couple.with-ghosts .root-b{grid-row:2;grid-column:3}
+.couple.with-ghosts .tie{grid-row:2;grid-column:2}
+.pnode.ghost{max-width:208px;background:linear-gradient(rgba(246,236,205,.24),rgba(242,226,188,.05));border:1.4px dashed rgba(90,70,30,.52);box-shadow:none;color:#3d2f1c}
+.pnode.ghost .portrait{opacity:.52;filter:sepia(.35)}
+.ghost-note{font-style:italic;color:#4c3a24;font-size:.8rem}
+.tree-lines path.tl-ghost{stroke:rgba(74,56,35,.58)}
+.tree-lines path.tl-ghost.cand{stroke:rgba(143,39,27,.75)}
 .portrait{width:40px;height:49px;flex:none}
 .portrait.sm{width:29px;height:36px}
 img.portrait{object-fit:contain}
@@ -114,6 +134,19 @@ h1{font-size:clamp(1.8rem,8vw,2.6rem)}
 .htree ul{padding-left:0;padding-top:0}
 .htree ul li{padding-left:20px}
 .htree>li{padding-top:0;padding-left:0}
+/* ghost ancestors on phones: one column, each ghost directly above its own
+   descendant. Where both partners have a ghost, the cards leave a 24px gutter
+   on the right and TREE_JS draws the spouse tie as a bracket in that gutter,
+   instead of a vertical that would cut through the second ghost. */
+.couple.with-ghosts{grid-template-columns:1fr;row-gap:30px;justify-items:stretch}
+.couple.with-ghosts .tie{display:none}
+.couple.with-ghosts .ghost-a{grid-row:1;grid-column:1}
+.couple.with-ghosts .root-a{grid-row:2;grid-column:1}
+.couple.with-ghosts .ghost-b{grid-row:3;grid-column:1}
+.couple.with-ghosts.ghosts-both .root-b{grid-row:4;grid-column:1}
+.couple.with-ghosts.ghost-left .root-b{grid-row:3;grid-column:1}
+.couple.with-ghosts .pnode{max-width:none}
+.couple.with-ghosts.ghosts-both .pnode{width:calc(100% - 24px)}
 /* (b) Cards: full width, spouse variant, min-width safety */
 .pnode{max-width:none;width:100%}
 .pnode.spouse-node{max-width:none}
@@ -172,5 +205,6 @@ body{background:#fff}
 .htree,.htree ul{display:block;width:auto;min-width:0;overflow:visible}
 .tree-lines{display:none} /* print: nested indented list, no screen-measured lines */
 .htree ul{padding:0 0 0 22px}.htree li{padding:8px 0 0}.couple{justify-content:flex-start;flex-wrap:wrap;transform:none!important} /* drop TREE_JS screen alignment nudge in print */
+.couple.with-ghosts{display:block}.couple.with-ghosts .pnode{margin:0 0 8px}.couple.with-ghosts .tie{display:none} /* print: ghost, descendant, ghost, descendant, in DOM order */
 .stamp{color:#1a1a1a;opacity:1;mix-blend-mode:normal}
 }
