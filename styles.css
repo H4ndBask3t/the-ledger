@@ -38,30 +38,23 @@ footer{font-family:'Courier New',monospace;font-size:.78rem;color:#5a472a;max-wi
    the PAGE itself scrolls horizontally. No inner scroll container, no auto-center script. */
 .htree,.htree ul{list-style:none;margin:0;padding:0;position:relative}
 .htree{width:max-content;min-width:100%;margin:0 auto}
-.htree ul{display:flex;justify-content:center;padding-top:34px}
-.htree li{display:flex;flex-direction:column;align-items:center;position:relative;padding:34px 9px 0}
-.htree li::before,.htree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:34px;border-top:3px solid rgba(51,41,29,.55);border-radius:2px}
-.htree li::after{right:auto;left:50%;border-left:3px solid rgba(51,41,29,.55);border-radius:9px 0 0 0;box-shadow:-1px -1px 0 rgba(51,41,29,.14)}
-.htree li::before{box-shadow:1px -1px 0 rgba(51,41,29,.14)}
-.htree li:only-child:not(:has(ul))::before,.htree li:only-child:not(:has(ul))::after{display:none}
-.htree li:only-child{padding-top:0}
-.htree li:first-child::before,.htree li:last-child::after{border:0 none;box-shadow:none}
-.htree li:last-child::before{border-right:3px solid rgba(51,41,29,.55);border-radius:0 9px 0 0}
-.htree li:first-child::after{border-radius:9px 0 0 0}
-.htree ul ul::before{content:"";position:absolute;top:0;left:50%;width:0;height:34px;border-left:3px solid rgba(51,41,29,.55);border-radius:2px;box-shadow:-1px 0 0 rgba(51,41,29,.14)}
-.htree li:nth-child(odd)>.couple{transform:rotate(-.35deg)}
-.htree li:nth-child(even)>.couple{transform:rotate(.3deg)}
-/* 2026-12-10: Part II (Khoen-Khoen) connector overlap fix — scope dashed styling to .candlink only,
-   not to all li in .htree.candidate. The .candidate class on the wrapper now only sets a subtle marker;
-   actual candidate branches use .candlink on the li. This prevents dashed lines from being drawn on
-   every connector and overlapping in Part II's multi-child subtrees. */
+/* 2026-12-15 tree connector rebuild: NO CSS pseudo-element connectors. The old
+   ::before/::after borders anchored to each li's 50% (the subtree centre, not the
+   card), only nested uls got a parent drop (root children floated), only-child
+   leaves were suppressed, and 3px grey rounded borders + shadows + card rotation
+   made stubs and misaligned elbows. Connectors are now one SVG overlay per tree,
+   drawn by TREE_JS (tree pages only) from the actual laid-out card positions.
+   The .tie span stays only as the spacer between spouses; the line itself is SVG.
+   No JS = clean cards with no lines, never the old broken fallback. */
+.htree ul{display:flex;justify-content:center;padding-top:62px}
+.htree li{display:flex;flex-direction:column;align-items:center;position:relative;padding:0 9px}
+.tree-wrap{position:relative}
+.tree-lines{position:absolute;pointer-events:none;overflow:visible;z-index:0}
+.tree-lines path{fill:none;stroke:#4a3823;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tree-lines path.cand{stroke:#8f271b;stroke-dasharray:6 5}
 .htree.candidate{border-left:3px dashed rgba(156,43,31,.15);padding-left:6px}
-.htree li.candlink::before{border-top-color:rgba(156,43,31,.75);border-top-style:dashed}
-.htree li.candlink::after{border-left-color:rgba(156,43,31,.75);border-left-style:dashed;border-top-color:rgba(156,43,31,.75);border-top-style:dashed}
-.htree li.candlink:last-child::before{border-right:3px dashed rgba(156,43,31,.75)}
-.couple{display:flex;align-items:center;justify-content:center}
-.tie{width:26px;height:6px;flex:none;border-top:2.6px solid rgba(51,41,29,.55);border-bottom:2.6px solid rgba(51,41,29,.55);transform:rotate(-1.2deg);margin:0 1px}
-.htree.candidate .tie{border-color:rgba(156,43,31,.5)}
+.couple{display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.tie{width:28px;height:1px;flex:none}
 .pnode{display:flex;gap:.55rem;align-items:flex-start;background:rgba(242,226,188,.50);border:1.6px solid rgba(90,70,30,.55);border-radius:3px 7px 4px 8px/7px 4px 8px 3px;padding:.45rem .6rem;max-width:222px;text-align:left;box-shadow:1px 2px 0 rgba(90,70,30,.16)}
 .pnode.cand{border:2px dashed rgba(156,43,31,.65)}
 .pnode.spouse-node{background:rgba(222,200,158,.34);border-style:dotted;max-width:182px}
@@ -71,7 +64,7 @@ footer{font-family:'Courier New',monospace;font-size:.78rem;color:#5a472a;max-wi
 img.portrait{object-fit:contain}
 /* 2026-12-09 (Entry 021): .pframe/.psil removed — they styled the inline silhouette SVGs, now replaced by assets-img/portrait.svg */
 .spouse-note{font-style:italic;color:#4c3a24;font-size:.78rem}
-.bridgenote{font-size:.8rem;font-style:italic;color:#6e3326;max-width:230px;text-align:center;margin-top:.3rem}
+.bridgenote{position:relative;z-index:1;font-size:.8rem;font-style:italic;color:#6e3326;max-width:230px;text-align:center;margin-top:.3rem}
 /* --- story plates: hand-drawn sketches --- */
 .plates{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
 .plate{display:block;text-decoration:none;color:var(--ink);padding:0 0 .4rem;border-bottom:1px dotted rgba(90,70,30,.55)} /* 2026-12-14: transparent aged plates sit on page paper, no pale mat; dotted rule + READ line keep link affordance */
@@ -98,11 +91,10 @@ figure.sketch figcaption{font-size:.95rem;margin-top:.6rem}
 /* tree: vertical flow, no page-level horizontal scroll */
 .htree{width:auto;min-width:0}
 .htree,.htree ul{display:block}
-.htree li{display:block;padding:34px 0 0}
+.htree li{display:block;padding:18px 0 0}
 /* cards full available width; spouses stay visually secondary (dotted border, dimmer) */
 .couple{flex-direction:column;align-items:stretch}
-.tie{width:6px;height:22px;align-self:center;margin:.3rem 0;border-top:0 none;border-bottom:0 none;border-left:2.6px solid rgba(51,41,29,.55);transform:none}
-.htree.candidate .tie{border-color:rgba(156,43,31,.5)}
+.tie{width:1px;height:20px;align-self:center}
 .pnode{width:100%}
 .pnode.spouse-node{max-width:none}
 /* tables scroll in their own box so long cells never widen the page */
@@ -113,56 +105,12 @@ h1{font-size:clamp(1.8rem,8vw,2.6rem)}
 .tagline{font-size:1.5rem}
 
 /* === MOBILE OVERRIDES (inside 760px block, 2026-12-10 fix batch) === */
-/* (a) Connectors: one spine + one tick per non-root node. Spine ::before at left:2px,
-   tick ::after at left:2px, width:14px, top:34px. Desktop rules are outranked by
-   explicit mobile selectors (each ::before/::after rule resets ALL borders first,
-   then sets only the intended one). Nested .htree ul gets padding-left:0; padding-top:0.
-   Non-root li gets padding-left:16px. Root .htree>li keeps padding-left:0 and no connectors.
-   Only-child leaves get display:block and padding-top:34px so the tick meets the card.
-   Desktop .htree ul ul::before centre line is disabled. */
-/* Nested ul: reset padding */
+/* (a) Connectors: SVG overlay (TREE_JS), same as desktop — a left spine in the
+   indent gutter with one tick to each bloodline card, measured from real card
+   positions. All old mobile pseudo-element spine/tick rules removed 2026-12-15. */
 .htree ul{padding-left:0;padding-top:0}
-/* Non-root li: indent for the spine */
-.htree ul li{padding-left:16px}
-/* Root level: no padding, no connectors */
+.htree ul li{padding-left:20px}
 .htree>li{padding-top:0;padding-left:0}
-.htree>li::before,.htree>li::after{display:none;content:none}
-/* Desktop centre line: disable completely */
-.htree ul ul::before{content:none;width:auto;height:auto;border:0 none;border-radius:0;box-shadow:none;display:none}
-/* Spine: vertical line from li top to next sibling (or to tick for last-child) */
-.htree ul li::before{content:"";position:absolute;top:0;left:2px;right:auto;width:0;height:auto;bottom:-34px;border:0 none;border-radius:0;box-shadow:none;border-left:3px solid rgba(51,41,29,.55)}
-/* Only-child: spine stops at tick */
-.htree ul li:only-child::before{border:0 none;border-radius:0;box-shadow:none;border-left:3px solid rgba(51,41,29,.55);left:2px;top:0;height:34px;bottom:auto;content:""}
-/* Only-child leaf without children: show spine and tick */
-.htree ul li:only-child:not(:has(ul))::before,.htree ul li:only-child:not(:has(ul))::after{display:block}
-/* Tick: horizontal line from spine (x=2px) to card (width 14px reaches 16px) */
-.htree ul li::after{content:"";position:absolute;top:34px;left:2px;right:auto;width:14px;height:0;border:0 none;border-radius:0;box-shadow:none;border-top:3px solid rgba(51,41,29,.55)}
-/* Last-child tick: desktop .htree li:last-child::after{border:0 none} outranks the base
-   mobile rule above; re-state the tick with ALL borders reset first. */
-.htree ul li:last-child::after{border:0 none;border-radius:0;box-shadow:none;border-top:3px solid rgba(51,41,29,.55);top:34px;left:2px;width:14px;height:0;content:""}
-/* Only-child tick: same re-statement for only-child nodes */
-.htree ul li:only-child::after{border:0 none;border-radius:0;box-shadow:none;border-top:3px solid rgba(51,41,29,.55);top:34px;left:2px;width:14px;height:0;content:""}
-/* Candidate branches: dashed red, 3px */
-.htree ul li.candlink::before{border-left:3px dashed rgba(156,43,31,.75)}
-.htree ul li.candlink::after{border-top:3px dashed rgba(156,43,31,.75)}
-.htree ul li.candlink:last-child::after{border:0 none;border-radius:0;box-shadow:none;border-top:3px dashed rgba(156,43,31,.75);top:34px;left:2px;width:14px;height:0;content:""}
-.htree ul li.candlink:only-child::after{border:0 none;border-radius:0;box-shadow:none;border-top:3px dashed rgba(156,43,31,.75);top:34px;left:2px;width:14px;height:0;content:""}
-.htree ul li.candlink:only-child::before{border:0 none;border-radius:0;box-shadow:none;border-left:3px dashed rgba(156,43,31,.75);left:2px;top:0;height:34px;bottom:auto;content:""}
-.htree ul li.candlink:last-child::before{border:0 none;border-radius:0;box-shadow:none;border-left:3px dashed rgba(156,43,31,.75);height:34px;bottom:auto}
-/* First-child candidate: override the later solid first-child rules (specificity 0,3,3 wins) */
-.htree ul li.candlink:first-child::before{border:0 none;border-radius:0;box-shadow:none;border-left:3px dashed rgba(156,43,31,.75)}
-.htree ul li.candlink:first-child::after{border:0 none;border-radius:0;box-shadow:none;border-top:3px dashed rgba(156,43,31,.75)}
-/* Last-child spine: stop at the tick (height:34px), reset ALL borders first so no
-   desktop border-right leaks through. */
-.htree ul li:last-child::before{border:0 none;border-radius:0;box-shadow:none;border-left:3px solid rgba(51,41,29,.55);height:34px;bottom:auto}
-/* First-child: reset any desktop border leaks */
-.htree ul li:first-child::before,.htree ul li:first-child::after{border:0 none;border-radius:0;box-shadow:none}
-.htree ul li:first-child::before{border-left:3px solid rgba(51,41,29,.55)}
-.htree ul li:first-child::after{border-top:3px solid rgba(51,41,29,.55)}
-/* Only-child padding: 34px so tick meets card top edge */
-.htree ul li:only-child{padding-top:34px}
-/* Leaf cards without children: align with the tick, no dead spine below */
-.htree ul li:not(:has(ul)){padding-bottom:10px}
 /* (b) Cards: full width, spouse variant, min-width safety */
 .pnode{max-width:none;width:100%}
 .pnode.spouse-node{max-width:none}
@@ -219,5 +167,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #0b3d91;outline-offset:2p
 body::before,body::after{display:none}
 body{background:#fff}
 .htree,.htree ul{display:block;width:auto;min-width:0;overflow:visible}
+.tree-lines{display:none} /* print: nested indented list, no screen-measured lines */
+.htree ul{padding:0 0 0 22px}.htree li{padding:8px 0 0}.couple{justify-content:flex-start;flex-wrap:wrap}
 .stamp{color:#1a1a1a;opacity:1;mix-blend-mode:normal}
 }
