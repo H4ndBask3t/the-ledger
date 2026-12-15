@@ -56,7 +56,7 @@ footer{font-family:'Courier New',monospace;font-size:.78rem;color:#5a472a;max-wi
 .tree-lines path{fill:none;stroke:#4a3823;stroke-width:1.8;stroke-linecap:butt;stroke-linejoin:miter}
 .tree-lines path.cand{stroke:#8f271b;stroke-dasharray:6 5}
 .htree.candidate{border-left:3px dashed rgba(156,43,31,.15);padding-left:6px}
-.couple{display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.couple{display:flex;align-items:flex-start;justify-content:center;position:relative;z-index:1} /* 2026-12-15: bloodline cards top-align with siblings whatever the spouse card height */
 .tie{width:28px;height:1px;flex:none}
 .pnode{display:flex;gap:.55rem;align-items:flex-start;background:rgba(242,226,188,.50);border:1.6px solid rgba(90,70,30,.55);border-radius:3px 7px 4px 8px/7px 4px 8px 3px;padding:.45rem .6rem;max-width:222px;text-align:left;box-shadow:1px 2px 0 rgba(90,70,30,.16)}
 .pnode.cand{border:2px dashed rgba(156,43,31,.65)}
