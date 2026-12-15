@@ -82,6 +82,17 @@ footer{font-family:'Courier New',monospace;font-size:.78rem;color:#5a472a;max-wi
 .ghost-note{font-style:italic;color:#4c3a24;font-size:.8rem}
 .tree-lines path.tl-ghost{stroke:rgba(74,56,35,.58)}
 .tree-lines path.tl-ghost.cand{stroke:rgba(143,39,27,.75)}
+/* 2026-12-15 Gerda's siblings: light placeholders for four sisters and one
+   brother (names still to come; Gerda, the youngest, stands last). Antoinette
+   Ramrati is greyer still and stands apart from the connected tree, because
+   she is named in the register but not yet confirmed as family. */
+.pnode.placeholder{background:linear-gradient(rgba(246,236,205,.22),rgba(242,226,188,.04));border:1.4px dashed rgba(90,70,30,.5);box-shadow:none;color:#3d2f1c;min-width:138px}
+.pnode.placeholder .portrait{opacity:.45;filter:sepia(.35)}
+.placeholder-name{font-style:italic}
+.unconfirmed{margin:1rem 0}
+.pnode.unconfirmed-card{max-width:340px;background:rgba(178,172,160,.18);border:1.4px dashed rgba(90,88,82,.55);box-shadow:none;color:#45413a;filter:grayscale(.65)}
+.pnode.unconfirmed-card .portrait{opacity:.38;filter:grayscale(1)}
+.pnode.unconfirmed-card a{color:#4c4238}
 .portrait{width:40px;height:49px;flex:none}
 .portrait.sm{width:29px;height:36px}
 img.portrait{object-fit:contain}
