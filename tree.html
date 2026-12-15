@@ -40,48 +40,97 @@ function draw(wrap){
   var tree=wrap.querySelector('.htree'); if(!tree)return;
   var svg=wrap.querySelector('.tree-lines');
   if(!svg){svg=document.createElementNS(NS,'svg');svg.setAttribute('class','tree-lines');svg.setAttribute('aria-hidden','true');wrap.insertBefore(svg,wrap.firstChild);}
+  var mobile=window.matchMedia('(max-width:760px)').matches;
+  tree.querySelectorAll('.couple').forEach(function(c){c.style.transform='';});
+  function fam(li){
+    var couple=null,ul=null;
+    Array.prototype.forEach.call(li.children,function(c){if(c.classList.contains('couple'))couple=c;if(c.tagName==='UL')ul=c;});
+    if(!couple)return null;
+    var kids=ul?Array.prototype.slice.call(ul.children).filter(function(c){return c.tagName==='LI';}):[];
+    return{li:li,couple:couple,ul:ul,kids:kids};
+  }
+  var fams=Array.prototype.slice.call(tree.querySelectorAll('li')).map(fam).filter(Boolean);
+  function rect(e){return e.getBoundingClientRect();}
+  function unionX(f){var c=f.couple.querySelectorAll('.pnode');
+    return c.length>1?(rect(c[0]).right+rect(c[1]).left)/2:(rect(c[0]).left+rect(c[0]).right)/2;}
+  if(!mobile){
+    /* bottom-up: a nudge moves only that couple, never its subtree, so
+       families aligned below stay aligned when their parents are nudged. */
+    fams.slice().reverse().forEach(function(f){
+      if(!f.kids.length)return;
+      var xs=f.kids.map(function(k){var r=rect(k.querySelector(':scope > .couple > .pnode'));return(r.left+r.right)/2;});
+      var px=unionX(f),near=xs.reduce(function(a,b){return Math.abs(b-px)<Math.abs(a-px)?b:a;});
+      var want=Math.abs(near-px)<=18?near:(Math.min.apply(null,xs)+Math.max.apply(null,xs))/2;
+      var d=want-px;
+      if(Math.abs(d)>0.05&&Math.abs(d)<=24)f.couple.style.transform='translateX('+d+'px)';
+    });
+  }
   var tr=tree.getBoundingClientRect(), wr=wrap.getBoundingClientRect();
   svg.style.left=(tr.left-wr.left)+'px'; svg.style.top=(tr.top-wr.top)+'px';
   svg.setAttribute('width',tr.width); svg.setAttribute('height',tr.height);
   svg.setAttribute('viewBox','0 0 '+tr.width+' '+tr.height);
   while(svg.firstChild)svg.removeChild(svg.firstChild);
-  var mobile=window.matchMedia('(max-width:760px)').matches;
   function R(e){var r=e.getBoundingClientRect();return{left:r.left-tr.left,right:r.right-tr.left,top:r.top-tr.top,bottom:r.bottom-tr.top,cx:(r.left+r.right)/2-tr.left,cy:(r.top+r.bottom)/2-tr.top};}
-  function line(cls,cand,d){var p=document.createElementNS(NS,'path');p.setAttribute('class',cls+(cand?' cand':''));p.setAttribute('d',d);svg.appendChild(p);}
-  function n(v){return Math.round(v*10)/10;}
-  tree.querySelectorAll('li').forEach(function(li){
-    var couple=null,ul=null;
-    Array.prototype.forEach.call(li.children,function(c){if(c.classList.contains('couple'))couple=c;if(c.tagName==='UL')ul=c;});
-    if(!couple)return;
-    var cards=Array.prototype.slice.call(couple.querySelectorAll('.pnode')).map(R);
+  function n(v){return Math.round(v*100)/100;}
+  function path(cls,cand,d,dash){var p=document.createElementNS(NS,'path');p.setAttribute('class',cls+(cand?' cand':''));p.setAttribute('d',d);
+    if(cand&&dash)p.style.strokeDasharray=dash; /* inline style: a presentation attribute would lose to the .cand CSS rule */svg.appendChild(p);}
+  /* dash pattern fitted to length L: whole dashes at BOTH ends, ~6px dash /
+     5px gap (a segment too short to dash cleanly stays one red dash). */
+  function fit(L){var k=Math.max(1,Math.round((L+5)/11));
+    while(k>1&&(L-(k-1)*5)/k<4)k--;
+    if(k===1)return L+' 0';
+    return ((L-(k-1)*5)/k).toFixed(4)+' 5';}
+  function seg(cls,cand,x1,y1,x2,y2){
+    var d='M'+n(x1)+' '+n(y1)+(x1===x2?'V'+n(y2):'H'+n(x2));
+    path(cls,cand,d,cand?fit(Math.abs(x2-x1)+Math.abs(y2-y1)):null);}
+  var H=0.9; /* half the 1.8px stroke */
+  fams.forEach(function(f){
+    var cards=Array.prototype.slice.call(f.couple.querySelectorAll('.pnode')).map(R);
     if(!cards.length)return;
     var treeCand=tree.classList.contains('candidate');
     if(cards.length>1){
-      if(mobile){var tx=(cards[0].cx+cards[1].cx)/2;line('tl-couple',treeCand,'M'+n(tx)+' '+n(cards[0].bottom-2)+'V'+n(cards[1].top+2));}
-      else{var ty=(cards[0].cy+cards[1].cy)/2;line('tl-couple',treeCand,'M'+n(cards[0].right-2)+' '+n(ty)+'H'+n(cards[1].left+2));}
+      if(mobile){var tx=(cards[0].cx+cards[1].cx)/2;seg('tl-couple',treeCand,tx,cards[0].bottom,tx,cards[1].top);}
+      else{var ty=(cards[0].cy+cards[1].cy)/2;seg('tl-couple',treeCand,cards[0].right,ty,cards[1].left,ty);}
     }
-    if(!ul)return;
-    var kids=Array.prototype.slice.call(ul.children).filter(function(c){return c.tagName==='LI';});
-    var anchors=kids.map(function(k){var c=k.querySelector(':scope > .couple > .pnode');return{li:k,r:R(c),cand:k.classList.contains('candlink')};});
-    if(!anchors.length)return;
+    if(!f.ul||!f.kids.length)return;
+    var anchors=f.kids.map(function(k){return{r:R(k.querySelector(':scope > .couple > .pnode')),cand:k.classList.contains('candlink')};});
     var allCand=anchors.every(function(a){return a.cand;});
     var bottom=Math.max.apply(null,cards.map(function(c){return c.bottom;}));
     if(mobile){
-      var sx=R(couple).left+10;
+      var sx=R(f.couple).left+10;
       var ticks=anchors.map(function(a){return Math.min(a.r.top+26,a.r.cy);});
-      line('tl-spine',allCand,'M'+n(sx)+' '+n(bottom-2)+'V'+n(ticks[ticks.length-1]));
-      anchors.forEach(function(a,i){line('tl-child',a.cand,'M'+n(sx)+' '+n(ticks[i])+'H'+n(a.r.left+3));});
+      if(allCand){ /* split at ticks so a dash meets every tick */
+        var ys=[bottom].concat(ticks);
+        for(var i=0;i<ys.length-1;i++)seg('tl-spine',true,sx,ys[i],sx,ys[i+1]);
+      }else seg('tl-spine',false,sx,bottom,sx,ticks[ticks.length-1]);
+      /* tick starts flush with the spine's left edge: square corner, no notch */
+      anchors.forEach(function(a,i){seg('tl-child',a.cand,sx-H,ticks[i],a.r.left,ticks[i]);});
     }else{
       var px,py;
       if(cards.length>1){px=(cards[0].right+cards[1].left)/2;py=(cards[0].cy+cards[1].cy)/2;}
-      else{px=cards[0].cx;py=cards[0].bottom-2;}
+      else{px=cards[0].cx;py=cards[0].bottom;}
       var top=Math.min.apply(null,anchors.map(function(a){return a.r.top;}));
       var bar=(bottom+top)/2;
-      line('tl-drop',allCand,'M'+n(px)+' '+n(py)+'V'+n(bar));
-      var xs=anchors.map(function(a){return a.r.cx;}).concat([px]);
-      var lo=Math.min.apply(null,xs),hi=Math.max.apply(null,xs);
-      if(hi-lo>0.5)line('tl-bar',allCand,'M'+n(lo)+' '+n(bar)+'H'+n(hi));
-      anchors.forEach(function(a){line('tl-child',a.cand,'M'+n(a.r.cx)+' '+n(bar)+'V'+n(a.r.top+3));});
+      if(anchors.length===1){
+        var a=anchors[0];
+        if(Math.abs(a.r.cx-px)<=0.5)seg('tl-drop tl-child',a.cand,px,py,px,a.r.top);
+        else if(a.cand){
+          seg('tl-drop',true,px,py,px,bar);
+          seg('tl-bar',true,Math.min(px,a.r.cx)-H,bar,Math.max(px,a.r.cx)+H,bar);
+          seg('tl-child',true,a.r.cx,bar,a.r.cx,a.r.top);
+        }else /* one mitered elbow, card border to card border */
+          path('tl-drop tl-child',false,'M'+n(px)+' '+n(py)+'V'+n(bar)+'H'+n(a.r.cx)+'V'+n(a.r.top));
+        return;
+      }
+      seg('tl-drop',allCand,px,py,px,bar);
+      var xs=anchors.map(function(a){return a.r.cx;}).concat([px]).sort(function(x,y){return x-y;});
+      var lo=xs[0],hi=xs[xs.length-1];
+      if(allCand){ /* split at junctions so a dash meets every drop */
+        var pts=xs.filter(function(x,i){return i===0||x-xs[i-1]>0.5;});
+        for(var j=0;j<pts.length-1;j++)
+          seg('tl-bar',true,pts[j]-(j===0?H:0),bar,pts[j+1]+(j===pts.length-2?H:0),bar);
+      }else seg('tl-bar',false,lo-H,bar,hi+H,bar);
+      anchors.forEach(function(a){seg('tl-child',a.cand,a.r.cx,bar,a.r.cx,a.r.top);});
     }
   });
 }

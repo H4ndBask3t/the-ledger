@@ -50,7 +50,10 @@ footer{font-family:'Courier New',monospace;font-size:.78rem;color:#5a472a;max-wi
 .htree li{display:flex;flex-direction:column;align-items:center;position:relative;padding:0 9px}
 .tree-wrap{position:relative}
 .tree-lines{position:absolute;pointer-events:none;overflow:visible;z-index:0}
-.tree-lines path{fill:none;stroke:#4a3823;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* butt caps + miter joins: round caps poked 0.9px past every endpoint/junction
+   (2026-12-15 polish); candidate dash patterns are fitted per segment in TREE_JS
+   so a dash, never a gap, meets each card and junction. */
+.tree-lines path{fill:none;stroke:#4a3823;stroke-width:1.8;stroke-linecap:butt;stroke-linejoin:miter}
 .tree-lines path.cand{stroke:#8f271b;stroke-dasharray:6 5}
 .htree.candidate{border-left:3px dashed rgba(156,43,31,.15);padding-left:6px}
 .couple{display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
@@ -168,6 +171,6 @@ body::before,body::after{display:none}
 body{background:#fff}
 .htree,.htree ul{display:block;width:auto;min-width:0;overflow:visible}
 .tree-lines{display:none} /* print: nested indented list, no screen-measured lines */
-.htree ul{padding:0 0 0 22px}.htree li{padding:8px 0 0}.couple{justify-content:flex-start;flex-wrap:wrap}
+.htree ul{padding:0 0 0 22px}.htree li{padding:8px 0 0}.couple{justify-content:flex-start;flex-wrap:wrap;transform:none!important} /* drop TREE_JS screen alignment nudge in print */
 .stamp{color:#1a1a1a;opacity:1;mix-blend-mode:normal}
 }
